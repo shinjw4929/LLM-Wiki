@@ -1,0 +1,15 @@
+{
+  "_comment": "이 파일을 settings.json 으로 복사하면 Claude Code가 작업을 끝낼(Stop) 때마다 lint.ps1을 자동 실행합니다. 직접 활성화하세요.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -Command \"& (Join-Path $env:CLAUDE_PROJECT_DIR 'scripts/lint.ps1')\""
+          }
+        ]
+      }
+    ]
+  }
+}

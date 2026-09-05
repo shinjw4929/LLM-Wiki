@@ -59,7 +59,7 @@ pwsh -NoProfile -File ./scripts/build-index.ps1
 ```
 
 - `wiki/`(및 `conversations/`) 문서의 frontmatter를 읽어 `index.md`의 카탈로그를 다시 만듭니다.
-- `index.md`의 `<!-- AUTO:START -->` ~ `<!-- AUTO:END -->` **구간만** 교체하며, Start Here / Vault Structure / Prompt Library 등 수동 영역은 보존합니다.
+- `index.md`의 `<!-- AUTO:START -->` ~ `<!-- AUTO:END -->` **구간만** 교체하며, Start Here / Repository Structure / Prompt Library 등 수동 영역은 보존합니다.
 - 카테고리별로 묶고, `active → draft → superseded` 순 + 날짜 역순으로 정렬합니다(폐기 문서는 취소선 표시).
 - 손으로 index를 갱신하다 누락되는 원본 템플릿의 약점을 없앱니다. `save`/`ingest` 직후 실행하세요.
 

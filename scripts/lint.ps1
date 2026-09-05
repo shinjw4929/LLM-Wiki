@@ -27,19 +27,19 @@ $ErrorActionPreference = 'Stop'
 
 # ── 경로 설정 ────────────────────────────────────────────────
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$VaultRoot = Split-Path -Parent $ScriptDir
-$WikiDir   = Join-Path $VaultRoot 'AI-Sessions/wiki'
-$ConvDir   = Join-Path $VaultRoot 'AI-Sessions/conversations'
-$RawDir    = Join-Path $VaultRoot 'AI-Sessions/raw'
-$IndexFile = Join-Path $VaultRoot 'index.md'
-$Manifest  = Join-Path $VaultRoot '.raw-manifest.json'
-$RulesFile = Join-Path $VaultRoot 'RULES.md'
+$RepoRoot = Split-Path -Parent $ScriptDir
+$WikiDir   = Join-Path $RepoRoot 'AI-Sessions/wiki'
+$ConvDir   = Join-Path $RepoRoot 'AI-Sessions/conversations'
+$RawDir    = Join-Path $RepoRoot 'AI-Sessions/raw'
+$IndexFile = Join-Path $RepoRoot 'index.md'
+$Manifest  = Join-Path $RepoRoot '.raw-manifest.json'
+$RulesFile = Join-Path $RepoRoot 'RULES.md'
 
 # ── 위반 수집기 ──────────────────────────────────────────────
 $violations = [System.Collections.Generic.List[object]]::new()
 function Add-Violation {
     param([string]$File, [ValidateSet('FAIL','WARN')][string]$Level, [string]$Message)
-    $rel = $File.Replace($VaultRoot + [IO.Path]::DirectorySeparatorChar, '')
+    $rel = $File.Replace($RepoRoot + [IO.Path]::DirectorySeparatorChar, '')
     $violations.Add([pscustomobject]@{ File = $rel; Level = $Level; Message = $Message })
 }
 
@@ -148,7 +148,7 @@ if (Test-Path $Manifest) {
     }
     # 변조/삭제 감지
     foreach ($key in $expectedMap.Keys) {
-        $full = Join-Path $VaultRoot $key
+        $full = Join-Path $RepoRoot $key
         if (-not (Test-Path $full)) {
             Add-Violation $full 'FAIL' 'raw 원본이 삭제됨 (불변 규칙 위반)'
             continue
@@ -160,7 +160,7 @@ if (Test-Path $Manifest) {
     }
     # 매니페스트에 없는 신규 raw (등록 필요 안내)
     foreach ($f in $currentFiles) {
-        $rel = $f.FullName.Replace($VaultRoot + [IO.Path]::DirectorySeparatorChar, '') -replace '\\', '/'
+        $rel = $f.FullName.Replace($RepoRoot + [IO.Path]::DirectorySeparatorChar, '') -replace '\\', '/'
         if (-not $expectedMap.ContainsKey($rel)) {
             Add-Violation $f.FullName 'WARN' 'raw 매니페스트에 미등록 → build-raw-manifest.ps1 재실행 필요'
         }
@@ -183,7 +183,7 @@ if (Test-Path $IndexFile) {
     # 4b. index에 있으나 실제 파일이 없는 깨진 링크
     $allDocNames = @($docFiles | ForEach-Object { $_.BaseName })
     $allDocNames += 'RULES','CLAUDE','AGENTS','README','log','index'
-    $allDocNames += (Get-ChildItem (Join-Path $VaultRoot 'prompts') -Filter *.md -ErrorAction SilentlyContinue | ForEach-Object { "prompts/$($_.BaseName)" })
+    $allDocNames += (Get-ChildItem (Join-Path $RepoRoot 'prompts') -Filter *.md -ErrorAction SilentlyContinue | ForEach-Object { "prompts/$($_.BaseName)" })
     foreach ($lnk in ($indexLinks | Select-Object -Unique)) {
         $bare = $lnk -replace '^prompts/', ''
         if ($lnk -notin $allDocNames -and "prompts/$bare" -notin $allDocNames -and $bare -notin ($allDocNames -replace '^prompts/','')) {
@@ -203,7 +203,7 @@ $secretPatterns = @{
     'Slack token'         = 'xox[baprs]-[0-9A-Za-z\-]{10,}'
     'Private key block'   = '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
 }
-$scanFiles = Get-ChildItem -Path $VaultRoot -Recurse -File -Filter *.md |
+$scanFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter *.md |
     Where-Object { $_.FullName -notlike "*$([IO.Path]::DirectorySeparatorChar)scripts$([IO.Path]::DirectorySeparatorChar)*" }
 foreach ($f in $scanFiles) {
     $text = Get-Content -LiteralPath $f.FullName -Raw
@@ -229,7 +229,7 @@ foreach ($doc in $docFiles) {
 
 # ── 검사 8: 에이전트 진입 파일 심볼릭 링크 ──────────────────
 foreach ($entryName in @('CLAUDE.md', 'AGENTS.md')) {
-    $entryPath = Join-Path $VaultRoot $entryName
+    $entryPath = Join-Path $RepoRoot $entryName
     if (-not (Test-Path -LiteralPath $entryPath)) {
         Add-Violation $entryPath 'FAIL' '파일 없음 (RULES.md 심볼릭 링크 필요)'
         continue
@@ -254,7 +254,7 @@ foreach ($entryName in @('CLAUDE.md', 'AGENTS.md')) {
 
 # ── 결과 출력 ────────────────────────────────────────────────
 Write-Host ""
-Write-Host "AI Wiki Lint — $VaultRoot" -ForegroundColor Cyan
+Write-Host "AI Wiki Lint — $RepoRoot" -ForegroundColor Cyan
 Write-Host ("=" * 60)
 
 $fails = @($violations | Where-Object Level -eq 'FAIL')

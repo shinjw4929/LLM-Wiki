@@ -10,7 +10,7 @@
 - [[README]]
 - [[log]]
 
-## Vault Structure
+## Repository Structure
 
 - `AI-Sessions/raw/`: 수정하지 않는 1차 자료
 - `AI-Sessions/media/images/`: wiki 문서에 첨부하는 사진·그림

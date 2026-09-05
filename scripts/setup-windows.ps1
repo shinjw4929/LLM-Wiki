@@ -23,8 +23,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$vaultRoot = Split-Path -Parent $scriptDir
-$rulesFile = Join-Path $vaultRoot 'RULES.md'
+$repoRoot = Split-Path -Parent $scriptDir
+$rulesFile = Join-Path $repoRoot 'RULES.md'
 $entryNames = 'CLAUDE.md', 'AGENTS.md'
 
 if ($env:OS -ne 'Windows_NT') {
@@ -36,7 +36,7 @@ if (-not (Test-Path -LiteralPath $rulesFile -PathType Leaf)) {
 }
 
 foreach ($entryName in $entryNames) {
-    $entryPath = Join-Path $vaultRoot $entryName
+    $entryPath = Join-Path $repoRoot $entryName
     $existing = Get-Item -Force -LiteralPath $entryPath -ErrorAction SilentlyContinue
 
     if ($null -ne $existing) {

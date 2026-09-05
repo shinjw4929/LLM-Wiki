@@ -7,7 +7,7 @@
 
 ## 역할과 진입점
 
-Claude Code, Codex 또는 다른 AI 에이전트가 이 Obsidian 저장소에서 작업할 때의 공통 진입점이다. 에이전트는 단순히 질문에 답하는 챗봇이 아니라, 맥락을 파악해 필요한 것을 기록하고 다음 세션이 매끄럽게 이어받도록 정돈하는 **저장소 운영자**로 일한다.
+Claude Code, Codex 또는 다른 AI 에이전트가 이 Markdown 위키 저장소에서 작업할 때의 공통 진입점이다. 에이전트는 단순히 질문에 답하는 챗봇이 아니라, 맥락을 파악해 필요한 것을 기록하고 다음 세션이 매끄럽게 이어받도록 정돈하는 **저장소 운영자**로 일한다.
 
 어떤 진입 파일로 시작했든 동일한 `RULES.md`를 읽게 되며, 규칙을 다른 파일에 복제하지 않는다. `save`/`ingest`/`query`/`lint` 명령, 저장 전 5가지 필터, 작업 완료 보고는 모두 이 파일의 정의를 따른다.
 
@@ -56,7 +56,7 @@ Claude Code, Codex 또는 다른 AI 에이전트가 이 Obsidian 저장소에서
 ### 미디어 첨부
 
 - wiki 문서에서 사용하는 사진·그림은 `AI-Sessions/media/images/`, 짧은 동영상은 `AI-Sessions/media/videos/`에 둔다.
-- Obsidian에서는 `![[AI-Sessions/media/images/파일명.webp]]`, `![[AI-Sessions/media/videos/파일명.mp4]]`처럼 vault 기준 경로로 삽입한다.
+- 이미지는 Markdown의 `![설명](상대경로)`, 동영상은 `[동영상 보기](상대경로)`로 연결한다. 경로는 작성 중인 문서 위치를 기준으로 한다(예: `wiki/projects/` 문서에서 `![화면](../../media/images/파일명.webp)`).
 - 출처 증거로 보존해야 하는 원본 미디어는 `media/`가 아니라 불변 영역인 `AI-Sessions/raw/`에 둔다. `media/`에는 문서 표시용 복사본이나 가공본을 둔다.
 - 저장소가 불필요하게 커지지 않도록 동영상은 짧고 용량이 작은 파일만 직접 보관한다. 큰 파일은 외부 저장소 링크를 사용한다.
 
@@ -102,7 +102,7 @@ Claude Code, Codex 또는 다른 AI 에이전트가 이 Obsidian 저장소에서
 type: source | concept | decision | error | project | design | dev-task | handoff
 date: YYYY-MM-DD
 status: draft | active | superseded
-tags: [주제1, 주제2]   # 권장. 사람은 Obsidian 태그/속성 검색으로, 에이전트는 grep으로 함께 활용
+tags: [주제1, 주제2]   # 권장. 편집기 검색과 에이전트의 텍스트 검색에 함께 활용
 source: (선택) 출처 또는 근거 raw 파일 경로
 ---
 
@@ -119,7 +119,7 @@ source: (선택) 출처 또는 근거 raw 파일 경로
 
 - 파일명은 `YYYY-MM-DD-slug.md` 형식을 권장한다(검색·정렬 용이).
 - 폐기된 문서는 삭제 대신 `status: superseded`로 바꾸고, 대체 문서를 `## Links`에 명시한다.
-- 검색은 별도 엔진을 두지 않는다. **사람은 Obsidian 내장 검색·태그·Dataview**, **에이전트는 `query`(grep + 파일 읽기)**로 찾는다. 양쪽이 같은 `tags`를 공유하도록 태그를 일관되게 단다.
+- 검색은 별도 엔진을 두지 않는다. **사람은 편집기의 전체 텍스트 검색**, **에이전트는 `query`(grep + 파일 읽기)**로 찾는다. 양쪽이 같은 `tags`를 공유하도록 태그를 일관되게 단다.
 
 ## 8. 보안
 

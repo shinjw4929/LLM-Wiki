@@ -32,8 +32,8 @@ if [ "$(uname -s)" != 'Darwin' ]; then
 fi
 
 script_dir=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
-vault_root=$(CDPATH= cd "$script_dir/.." && pwd -P)
-rules_file="$vault_root/RULES.md"
+repo_root=$(CDPATH= cd "$script_dir/.." && pwd -P)
+rules_file="$repo_root/RULES.md"
 
 if [ ! -f "$rules_file" ]; then
     printf 'RULES.md를 찾을 수 없습니다: %s\n' "$rules_file" >&2
@@ -41,7 +41,7 @@ if [ ! -f "$rules_file" ]; then
 fi
 
 for entry_name in CLAUDE.md AGENTS.md; do
-    entry_path="$vault_root/$entry_name"
+    entry_path="$repo_root/$entry_name"
 
     if [ -L "$entry_path" ]; then
         link_target=$(readlink "$entry_path")

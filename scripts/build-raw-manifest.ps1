@@ -18,15 +18,15 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$VaultRoot = Split-Path -Parent $ScriptDir
-$RawDir    = Join-Path $VaultRoot 'AI-Sessions/raw'
-$Manifest  = Join-Path $VaultRoot '.raw-manifest.json'
+$RepoRoot = Split-Path -Parent $ScriptDir
+$RawDir    = Join-Path $RepoRoot 'AI-Sessions/raw'
+$Manifest  = Join-Path $RepoRoot '.raw-manifest.json'
 
 $map = [ordered]@{}
 if (Test-Path $RawDir) {
     $files = Get-ChildItem -Path $RawDir -Recurse -File | Where-Object { $_.Name -ne '.gitkeep' } | Sort-Object FullName
     foreach ($f in $files) {
-        $rel  = $f.FullName.Replace($VaultRoot + [IO.Path]::DirectorySeparatorChar, '') -replace '\\', '/'
+        $rel  = $f.FullName.Replace($RepoRoot + [IO.Path]::DirectorySeparatorChar, '') -replace '\\', '/'
         $hash = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
         $map[$rel] = $hash
     }

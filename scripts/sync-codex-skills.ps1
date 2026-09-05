@@ -17,9 +17,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$VaultRoot = Split-Path -Parent $ScriptDir
-$ClaudeSkillsDir = Join-Path $VaultRoot '.claude/skills'
-$CodexSkillsDir = Join-Path $VaultRoot '.codex/skills'
+$RepoRoot = Split-Path -Parent $ScriptDir
+$ClaudeSkillsDir = Join-Path $RepoRoot '.claude/skills'
+$CodexSkillsDir = Join-Path $RepoRoot '.codex/skills'
 $GeneratedMarker = '<!-- GENERATED-BY: scripts/sync-codex-skills.ps1 -->'
 
 function Get-Frontmatter {

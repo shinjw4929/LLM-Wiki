@@ -1,6 +1,6 @@
 # LLM Wiki
 
-여러 AI 에이전트(Claude Code, Codex 등)와 사람이 **같은 업무 맥락을 공유**하며 일하는 Obsidian 기반 AI 업무 지식 베이스입니다.
+여러 AI 에이전트(Claude Code, Codex 등)와 사람이 **같은 업무 맥락을 공유**하며 일하는 Markdown과 Git 기반 AI 업무 지식 베이스입니다.
 
 질의할 때마다 원본을 다시 검색하는 RAG와 달리, 지식을 한 번 정제해 **영속적인 위키로 축적**합니다. (Andrej Karpathy의 *LLM Wiki* 패턴을 업무용으로 재구성)
 
@@ -15,10 +15,10 @@
 
 ## 폴더 구조
 
-이 폴더 자체가 git 저장소이자 Obsidian vault이자 Claude 프로젝트입니다(세 루트 정렬).
+이 폴더를 Git 저장소이자 AI 에이전트의 프로젝트 루트로 사용합니다.
 
 ```text
-LLM-Wiki/                  # = git repo = Obsidian vault = Claude 프로젝트
+LLM-Wiki/                  # Git 저장소 / AI 에이전트 프로젝트
 ├── README.md              # (이 파일)
 ├── RULES.md               # 모든 에이전트 공통 규칙 (single source of truth)
 ├── CLAUDE.md              # Claude Code 진입점 → RULES.md 심볼릭 링크
@@ -39,8 +39,8 @@ LLM-Wiki/                  # = git repo = Obsidian vault = Claude 프로젝트
 
 ## 빠른 시작
 
-1. Obsidian에서 **이 폴더(LLM-Wiki)** 를 `Open folder as vault`로 엽니다.
-2. 같은 폴더에서 Claude Code를 실행합니다.
+1. **이 폴더(LLM-Wiki)** 를 원하는 편집기에서 엽니다.
+2. 같은 폴더에서 Claude Code 또는 Codex를 실행합니다.
 3. 최초 1회 [`prompts/first-setup.md`](prompts/first-setup.md)의 프롬프트를 붙여넣어 규칙·구조를 학습시킵니다.
 4. 이후엔 "저장해줘"(→ `wiki-save`), "점검해줘"(→ `wiki-lint`)처럼 자연어로, 또는 `/wiki-*` 스킬로 운용합니다.
 

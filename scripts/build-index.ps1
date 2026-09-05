@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   index.md의 <!-- AUTO:START --> ~ <!-- AUTO:END --> 구간만 교체한다.
-  Start Here / Vault Structure / Prompt Library 등 수동 영역은 보존된다.
+  Start Here / Repository Structure / Prompt Library 등 수동 영역은 보존된다.
   손으로 갱신하다 누락되는 문제(원본 템플릿의 약점)를 없애기 위한 도구.
 
 .EXAMPLE
@@ -16,10 +16,10 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$VaultRoot = Split-Path -Parent $ScriptDir
-$WikiDir   = Join-Path $VaultRoot 'AI-Sessions/wiki'
-$ConvDir   = Join-Path $VaultRoot 'AI-Sessions/conversations'
-$IndexFile = Join-Path $VaultRoot 'index.md'
+$RepoRoot = Split-Path -Parent $ScriptDir
+$WikiDir   = Join-Path $RepoRoot 'AI-Sessions/wiki'
+$ConvDir   = Join-Path $RepoRoot 'AI-Sessions/conversations'
+$IndexFile = Join-Path $RepoRoot 'index.md'
 
 # 출력 순서와 제목 (폴더명 → 섹션 표시명)
 $sections = [ordered]@{
